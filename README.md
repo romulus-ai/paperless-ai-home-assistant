@@ -87,9 +87,10 @@ image tag is never overwritten.
 
 ### First-time setup of the repository
 
-- After the first release: make the package `app-paperless-ai` public
-  (*Packages → app-paperless-ai → Package settings → Change visibility*),
-  otherwise Home Assistant cannot pull the image.
+- The package `app-paperless-ai` has to be public, otherwise Home Assistant
+  cannot pull the image. It took over the visibility of this public
+  repository; check *Packages → app-paperless-ai → Package settings* if a
+  pull fails.
 - GitHub turns off scheduled workflows of repositories without activity for
   60 days; re-enable *Upstream update* in the *Actions* tab if that happens.
 

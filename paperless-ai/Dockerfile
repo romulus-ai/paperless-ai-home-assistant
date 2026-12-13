@@ -25,4 +25,5 @@ LABEL io.hass.arch="amd64"
 FROM app AS app-arm64
 LABEL io.hass.arch="aarch64"
 
+# hadolint ignore=DL3006
 FROM app-${TARGETARCH}

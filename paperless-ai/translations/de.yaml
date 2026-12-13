@@ -1,0 +1,13 @@
+configuration:
+  log_level:
+    name: Log-Level
+    description: Wie viel Paperless-AI ins Protokoll schreibt.
+  env_vars:
+    name: Umgebungsvariablen
+    description: >-
+      Weitere Einstellungen von Paperless-AI als Name und Wert, z. B.
+      PAPERLESS_PUBLIC_URL oder TRUST_PROXY. Sie überschreiben die Einstellungen
+      der Weboberfläche, die sie dann als gesperrt anzeigt. Siehe Tab
+      „Dokumentation“.
+network:
+  3000/tcp: Weboberfläche von Paperless-AI

@@ -1,0 +1,39 @@
+# https://contributors.home-assistant.io/apps/reference/configuration/
+name: Paperless-AI
+version: "4.9.4"
+slug: paperless-ai
+description: AI tagging, OCR and chat with your documents for Paperless-ngx
+url: https://github.com/romulus-ai/paperless-ai-home-assistant/tree/main/paperless-ai
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/romulus-ai/app-paperless-ai
+# Read-only access to the list of installed apps, to find the Paperless-ngx app.
+hassio_api: true
+# Paperless-AI needs up to 20 seconds to finish running work on shutdown.
+timeout: 30
+# The SQLite databases are only consistent while the app is stopped.
+backup: cold
+backup_exclude:
+  - "models"
+  - "office"
+  - "tmp"
+  - ".backup-*"
+  - "backups/archive"
+ports:
+  3000/tcp: 3000
+webui: http://[HOST]:[PORT:3000]
+map:
+  - type: share
+    read_only: false
+  - type: media
+    read_only: false
+  - type: ssl
+options:
+  log_level: info
+  env_vars: []
+schema:
+  log_level: list(trace|debug|info|warn|error|fatal)
+  env_vars:
+    - name: match(^[A-Za-z_][A-Za-z0-9_]*$)
+      value: str?

@@ -1,0 +1,64 @@
+name: Upstream update
+
+# Once a day: when Paperless-AI has a new release, update the app to it and
+# release the new version. Without a new release the run ends after a few
+# seconds.
+on:
+  schedule:
+    - cron: "23 4 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: upstream-update
+
+jobs:
+  update:
+    name: Check for a new Paperless-AI release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    outputs:
+      updated: ${{ steps.update.outputs.updated }}
+      version: ${{ steps.update.outputs.version }}
+      sha: ${{ steps.commit.outputs.sha }}
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+
+      - name: Update to the latest release
+        id: update
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: .github/scripts/update-upstream.sh
+
+      - name: Commit and push
+        id: commit
+        if: steps.update.outputs.updated == 'true'
+        env:
+          VERSION: ${{ steps.update.outputs.version }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add paperless-ai
+          git commit -m "Update Paperless-AI to ${VERSION}"
+          git push origin HEAD:main
+          echo "sha=$(git rev-parse HEAD)" >>"${GITHUB_OUTPUT}"
+
+  # A push with the token of the workflow starts no other workflow, so the
+  # build is called from here.
+  build:
+    name: Build and release
+    needs: update
+    if: needs.update.outputs.updated == 'true'
+    permissions:
+      contents: write
+      packages: write
+    uses: ./.github/workflows/build.yaml
+    with:
+      ref: ${{ needs.update.outputs.sha }}
+    secrets: inherit

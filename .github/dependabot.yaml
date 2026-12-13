@@ -1,0 +1,10 @@
+version: 2
+updates:
+  # Pinned versions of the actions; one pull request a month at most.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]

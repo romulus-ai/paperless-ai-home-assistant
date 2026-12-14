@@ -1,6 +1,6 @@
 # https://contributors.home-assistant.io/apps/reference/configuration/
 name: Paperless-AI
-version: "4.9.4"
+version: "4.10.0"
 slug: paperless-ai
 description: AI tagging, OCR and chat with your documents for Paperless-ngx
 url: https://github.com/romulus-ai/paperless-ai-home-assistant/tree/main/paperless-ai

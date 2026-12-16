@@ -1,5 +1,30 @@
 # Changelog
 
+## 4.11.0
+
+- Update Paperless-AI to [4.11.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.11.0)
+
+### New
+- **Tiles like the cards of Paperless-ngx**: correspondent (in full, bold) and title in one block, long words hyphenated, the tags below the title. Tiles M and L also show the document type, the date with the processing status and the pages, and at the bottom Details, Preview and Download. A click on the correspondent, the type or a tag filters the list by it, on the tiles and in the list view. Thanks to @sep2li (#1120)
+- **Backups kept per day, week, month and year**: *Settings → Backup → Backups kept* keeps the newest backup of each of the last n days, weeks, months and years, e.g. 7 / 4 / 12 / 2. The newest backup is always kept, and the list shows why each backup is kept and the total size. Environment: `BACKUP_KEEP_DAILY`, `BACKUP_KEEP_WEEKLY`, `BACKUP_KEEP_MONTHLY`, `BACKUP_KEEP_YEARLY`. Thanks to @sep2li (#1121)
+- **Storage path for several documents** (built-in archive): *Storage path* in the selection bar of the document list, and `edit.storagePath` in `POST /api/documents/bulk` for apps and scripts. Every change can be undone in the activity of the document. Thanks to @xXRoxXeRXx (#1122)
+- **OCR page: sort and filter in the column headers**: *Title* sorts by title, document date or pages and filters by correspondent, type and tag; *Text quality* by score and a score range; *OCR* by the date of the run, the improvement, confidence, characters or duration, and filters by result (text replaced, original kept, failed …), confidence, OCR model, device and searchable PDF. Active filters show as chips, the tabs count only matching documents, and everything is remembered in the browser. *Select all N* runs OCR for the whole filtered list, e.g. all documents whose original was kept, again with another model. Each new OCR result stores the model that read it. Thanks to @sep2li (#1124)
+
+### Fixed
+- **Shared tags, correspondents and types**: the log names the owner Paperless-ngx reports for every object Paperless-AI creates, and if *Share created tags, correspondents and types* is on and Paperless-ngx sets an owner anyway, Paperless-AI removes it and logs a warning. Thanks to @jensschaerer (#1123)
+- **History filter with long correspondent names**: names from entries imported from 3.x (several shops in one PDF, over 500 characters) were refused with "expected string to have <=200 characters". They work now, and long names are shortened in the dropdown. Thanks to @sep2li (#1125)
+- **Storage paths**: changes of the storage path can be undone, the activity names the storage path instead of its id, and a storage path sent together with a move to another library is no longer dropped.
+- **Folder view settings**: the placeholders in the help of the template no longer break in the middle.
+
+### Docs
+- OCR guide: new section *The OCR page*.
+- API guide: bulk edit (`POST /api/documents/bulk`).
+- Backup guide: retention per period.
+- Configuration: `BACKUP_KEEP_*`, the owner check of `SHARE_CREATED_OBJECTS`.
+
+### Upgrade
+Nothing to do: the database gets new columns at the first start. The first visit of the OCR page checks the text quality again, which fills in correspondent, type and tags for the filters. Backups: nothing changes until you set weekly, monthly or yearly backups (7 daily backups as before).
+
 ## 4.10.0
 
 - Update Paperless-AI to [4.10.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.10.0)

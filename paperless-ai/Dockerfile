@@ -3,7 +3,7 @@
 # The official Paperless-AI image plus the start script of the app. There are no
 # RUN steps, so the images of all architectures build on one runner without
 # emulation. The version is updated by .github/workflows/upstream.yaml.
-ARG PAPERLESS_AI_VERSION=4.11.0
+ARG PAPERLESS_AI_VERSION=4.12.0
 
 FROM ghcr.io/clusterzx/paperless-ai:${PAPERLESS_AI_VERSION} AS app
 

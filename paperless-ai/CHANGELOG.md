@@ -1,5 +1,34 @@
 # Changelog
 
+## 4.12.0
+
+- Update Paperless-AI to [4.12.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.12.0)
+
+### New
+- **Workflows on a canvas**: workflows are now built like in a node editor. Steps are nodes on a canvas, joined by connections from their outputs; "+" on a free output adds the next step, a click on a step opens its settings at the side, and a test with a document shows on every step whether it ran and what it returned. Workflows built as a list open on the canvas and run as before.
+- **New workflow steps**: send an HTTP request (any API, its response is available to the later steps), run code (JavaScript in a sandbox without network or files), set variables, if/else on any value, branch by value, for each element of a list, wait (minutes up to 30 days, or until a date; also across restarts; a waiting run can be stopped in the run log) and start another workflow. Values of the document, the trigger and earlier steps go anywhere as placeholders, e.g. `{{document.title}}` or `{{nodes.lookup.body.items[0].name}}`. A step that fails can continue on its error path.
+- **New workflow triggers**: OCR finished (improved, kept, failed), analysis failed, an incoming webhook (`/api/hooks/workflows/<token>`) and started by another workflow. So a webhook after OCR, for example, is one trigger and one HTTP request. Thanks to @larrysweb (#1135)
+- **Credentials for workflows**: *Settings → Notifications → Workflows: credentials* keeps tokens and passwords encrypted. HTTP requests name them; they are added on the server only and never shown again, not in the editor, a test or the run log.
+- **Workflow templates**: seven ready-made workflows on the workflows page, e.g. a webhook after OCR, a due date reminder with a wait, an ERP lookup with an error path, tags from another system with for each.
+- **Ask your archive with a model of its own**: *Settings → Ask your archive → Separate AI provider for the chat* gives the chat and the chat about one document their own provider and model, with all the AI settings. A fast, inexpensive model can process the documents while a stronger one answers the questions. Environment: `RAG_CHAT_LLM_ENABLED` and the other `RAG_CHAT_*` variables. Thanks to @TobiasB71 for the pull request (#1141, #1145)
+- **Chat instructions**: *Settings → Ask your archive → Chat instructions* (`RAG_CHAT_INSTRUCTIONS`) adds your own rules to the chat, e.g. "Never give an estimated amount: say that you cannot find it". They come after the built-in rules and take precedence for language, tone and format; the citations [1], [2] and today's date always stay. The settings show the built-in rules they add to. Thanks to @rcspam (#1140)
+- **Tiles with a role per size**: S to scan many documents, M for every day, L to check a document. The page count is a badge on the thumbnail, S and M show most of the first page and offer Details, Preview and Download when pointed at, and the status shows only when a document needs a look. Thanks to @sep2li (#1127)
+- **Large tiles to check a document without opening it**: the passage that matched a search, with the match highlighted; one line of chips for custom fields, storage path, day added and notes; in the built-in archive, arrows on the thumbnail turn the pages. Thanks to @sep2li (#1128)
+- **Merge duplicates in one go**: on the *Possible duplicates* card of tags, correspondents and document types, tick the suggestions (or *Select all* and untick the few you disagree with) and choose *Merge selected*. A dialog lists every planned merge before anything changes, a group that fails does not stop the others, and *Not the same* works for the selection too. Afterwards a report lists per group the merged names, the target, the documents changed and a link to them; it stays for a week. Thanks to @sep2li (#1143)
+- **Exclude tags**: a second click on a tag in the filter shows the documents without it, a third one takes the tag out of the filter. Excluded tags are struck through in red.
+
+### Fixed
+- **Vietnamese Word documents** (built-in archive with the Office converter): tone marks were stored apart from their letters ("ngh ... ệ" instead of "nghệ") when LibreOffice took them from a fallback font, so search, title and tags were built on broken words. The text of `.docx`, `.doc`, `.odt` and `.rtf` now comes from LibreOffice itself, with headers, footers, text boxes and footnotes; the PDF stays as it was. Thanks to @hqtrung for the analysis and @daichunghy for the first fix (#1111, #1112)
+- **MCP tools and custom fields**: `list_labels`, `search_documents` and `get_document` failed with "Cannot read properties of null (reading 'id')" when a custom field in Paperless-ngx held `[null]` as its options. Broken options are dropped when the fields are loaded, also in the built-in archive and the migration. Thanks to @svewag (#1144)
+- **Document filters**: excluding tags so that no document of a library matched made the Library section vanish and the filters jump. The sections stay now and show 0 or "None in these documents".
+
+### Upgrading
+- **Only administrators build workflows now.** HTTP requests and code can reach other systems, so building and changing workflows needs the administrator role. Library workflows that owners built before keep running.
+- **Testing a saved workflow** needs the right to run it by hand (administrators, owners and editors of its library): a test runs its code and sends its read requests with the stored credentials.
+- **HTTP requests of workflows** reach the internet by default, not the local network. *Settings → Notifications → Workflows: network access* (`PAPERLESS_AI_WORKFLOW_HTTP_ACCESS`: `public`, `private`, `all`, `off`; `PAPERLESS_AI_WORKFLOW_HTTP_ALLOWED_HOSTS`) changes that. Link-local and reserved addresses, such as cloud metadata services, are never reachable.
+- The database gets new fields for workflow graphs and waiting runs; the migration runs by itself at the start.
+- Word documents already in the archive keep their text; to read one again, upload it as a new version.
+
 ## 4.11.0
 
 - Update Paperless-AI to [4.11.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.11.0)

@@ -1,5 +1,28 @@
 # Changelog
 
+## 4.13.1
+
+- Update Paperless-AI to [4.13.1](https://github.com/clusterzx/paperless-ai/releases/tag/v4.13.1)
+
+Two fixes for backups of the built-in archive. If you use it, please update before you restore a backup.
+
+### Fixed
+- **One damaged file no longer makes a backup useless**: a file damaged on the disk was backed up without a warning, and the restore then refused the whole backup. Now a backup checks every file and tells the administrators which documents are affected, in the app, by e-mail and by webhook. The last backup without damaged files is kept while newer ones have some. A restore leaves damaged files out, lists their documents and brings back everything else, **also from backups you already have**. Thanks to @sep2li for the report (#1180, #1183)
+- **Going back to an older backup keeps the files of newer documents**: the first maintenance after the restart deleted the files of all documents added since that backup, so there was no way back from the wrong backup. Files the database does not know are now put aside for 30 days and come back by themselves when the previous database is put back. Thanks to @sep2li (#1181)
+- **Two instances with the same storage folder**: an empty test instance on the folder of the real one deleted its files. Now files stay where they are when more than half of them are unknown, and the log says so. Still, give every instance a storage folder of its own. (#1181)
+
+### New
+- **Repair a damaged document**: upload its original file again. It replaces the damaged copy, and no second document is made.
+- **Help** in the account menu and in Ctrl+K opens the guides of your installed version. Thanks to @sep2li for the idea (#1182)
+- **A new logo**, and a note that Paperless-AI is an independent project, not affiliated with Paperless-ngx.
+
+### Upgrading
+- Nothing to do, there are no database migrations.
+- Files that were already deleted after an earlier restore do not come back with the update. They are in backups made while their documents were in the archive.
+- **For scripts**: the webhook for failed backups also gets `backup.damaged` when a backup finds damaged or missing files.
+
+More in the guide: [Damaged files](https://github.com/clusterzx/paperless-ai/blob/main/docs/guide/backup.md#damaged-files) and [After a restore](https://github.com/clusterzx/paperless-ai/blob/main/docs/guide/backup.md#after-a-restore).
+
 ## 4.12.0
 
 - Update Paperless-AI to [4.12.0](https://github.com/clusterzx/paperless-ai/releases/tag/v4.12.0)

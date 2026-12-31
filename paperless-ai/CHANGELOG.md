@@ -1,5 +1,69 @@
 # Changelog
 
+## 4.13.2
+
+- Update Paperless-AI to [4.13.2](https://github.com/clusterzx/paperless-ai/releases/tag/v4.13.2)
+
+A bug fix release for search, AI answers, backups, import, export and the move from Paperless-ngx. **If you use the built-in archive or are about to move to it, please update first.**
+
+### New: search inside of words
+- `rechnung` now also finds "Stromrechnung" and "Abrechnung": in Documents, in the document pickers of the workflow test and the playground, over MCP and the API of the built-in archive. This works for words of five letters or more. With four letters it works at the end of a word: `haus` finds "Krankenhaus".
+- Quotes find only the word itself: `"rechnung"`.
+- Documents with all words in the title are now listed first.
+
+### New: previous and next document
+- A document opened from the list shows its place in it ("3 of 47"), with arrows to the previous and the next one. The arrow keys ← and → do the same. Search, filters and order are those of the list, the open tab stays, and unsaved changes are asked about first. Thanks to @Jenso-DE (#1195)
+
+### New: PDFs on phones and tablets
+- The document page shows all pages of a PDF there, with zoom. Before, many phones showed nothing and iPhones only the first page. Thanks to @ronschaeffer (#1201)
+
+### Fixed: search
+- **Search with a filter shows all matches**: with many hits, matching documents were missing as soon as a filter was set, in Documents and in *Ask your archive*. Thanks to @sep2li (#1185)
+- **Quotes and short names**: `"Example Ltd"`, `A&B` or `E.ON` are found as typed, and `-"two words"` leaves out only documents with exactly these words next to each other. Thanks to @sep2li (#1186)
+- **Search while typing**: documents no longer disappear until a word is typed to its end. Thanks to @Bl4DEx (#1189)
+
+### Fixed: AI answers that were cut off
+- **Workflows** no longer write half a value into a field when the answer of the AI was cut off. They ask once more with more room, and otherwise the step fails with a message. Thanks to @Podwarden (#1198)
+- **Chat** says when an answer stopped at the output limit. Over MCP and the API there is a `truncated` field for it. Thanks to @Podwarden (#1198)
+- **Token statistics** also count failed analyses and the pages read by a vision model, so the numbers can go up after the update. Thanks to @Podwarden (#1198)
+- **Prompt caching**: existing tags, correspondents and types are sent in a fixed order, so providers can reuse more of the prompt. Thanks to @Podwarden (#1198)
+
+### Fixed: backups
+- **A full or read-only backup folder** gives a clear message. Before, the backup could hang or stop the whole server. Thanks to @sep2li (#1187)
+- **A damaged database is noticed**: a backup of it is refused, the administrators are told, and older backups stay. Thanks to @sep2li for the report and @UnknownObject777 for the fix (#1188, #1191)
+- **Going back to an older backup** no longer costs a newer one. Backups that are newer than the restored one stay for 30 days. Before, the newest backup of the day could be deleted 5 minutes after the restart. Thanks to @sep2li (#1193)
+- **Two instances with the same backup folder** no longer write into the same file. Thanks to @sep2li (#1193)
+- **An interrupted restore** continues at the next start. Before, Paperless-AI could come up with an empty archive.
+
+### Fixed: moving from Paperless-ngx
+- **Nothing is left behind unnoticed**: you could switch to the built-in archive although an interrupted import was not complete. Now every document has to be imported. If some cannot be, you see how many and decide.
+- **Notes** got lost when the import was paused or the server restarted. They are now stored together with their document.
+- **After a restart** a running import goes on by itself. On a full disk, or when Paperless-ngx does not answer, it stops and tells you why.
+- **Sync**: when Paperless-ngx suddenly lists almost no documents, they are no longer moved to the trash.
+
+### Fixed: import, export, trash
+- **Export for Paperless-ngx** can be imported into Paperless-ngx 3 again. It now contains the notes, and lists missing or damaged files instead of stopping at the first one.
+- **Scanned stacks split by barcodes** are complete, also when the import was interrupted.
+- **Full disk**: files stay in the watch folder and are stored later, instead of ending up in `.failed`.
+- **E-mail**: one message that cannot be stored no longer blocks the ones after it.
+- **Emptying a large trash** needs far less memory (0.3 instead of 3.2 GB in our test).
+- **A damaged search index** of *Ask your archive* no longer prevents the start. It is built again.
+
+### Fixed: workflows
+- **Testing a workflow** really asks the AI and shows what would change. Thanks to @Bl4DEx (#1190)
+
+### Fixed: other
+- **Copy buttons** also work when Paperless-AI is opened over plain HTTP. Thanks to @Jenso-DE (#1200)
+- **Docker image**: npm, npx, yarn and corepack are no longer part of it. Paperless-AI never used them there, and security scanners reported old packages bundled with npm. Thanks to @mmattes (#1203)
+- **Dependencies**: `minimatch` 11.0.31, which fixes a known vulnerability. Paperless-AI uses it only with a fixed pattern of its own.
+
+### Upgrading
+- Nothing to do. The database is updated at the first start, which takes a moment longer than usual for a large archive (0.6 s with 50,000 documents in our test).
+- **Did you move from Paperless-ngx and pause the import, or restart during it?** Open the assistant in *Settings → Archive & connection* while Paperless-ngx still exists (*Move to built-in archive*, after the switch *Import from Paperless-ngx*). *Continue* or *Sync* brings in documents that are missing, also after the switch. Missing notes are only added by a *Sync* before the switch.
+- **Exports for Paperless-ngx 3** made with an earlier version: please export again.
+- **Your own image or command** based on this one: it can no longer call npm or yarn in the container. Commands of Paperless-AI run with `node dist/server/cli.js ...`.
+- **For scripts**: `migrate cutover` stops when documents could not be imported. `--leave-failed` switches without them.
+
 ## 4.13.1
 
 - Update Paperless-AI to [4.13.1](https://github.com/clusterzx/paperless-ai/releases/tag/v4.13.1)

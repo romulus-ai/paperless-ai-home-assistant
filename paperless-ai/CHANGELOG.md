@@ -1,5 +1,28 @@
 # Changelog
 
+## 4.13.3
+
+- Update Paperless-AI to [4.13.3](https://github.com/clusterzx/paperless-ai/releases/tag/v4.13.3)
+
+A small bug fix release. **If you use the built-in archive with automatic processing switched off, please read "Upgrading" below.**
+
+### Fixed: built-in archive
+- **New documents follow the rules of the automatic processing.** They went to the AI on arrival, even with *Process new documents automatically* off, without a trigger tag, or with an exclude tag. Now these settings apply to uploads, the watch folder, e-mail and new versions as well. Thanks to @sep2li (#1213)
+  - Documents that are held back are still stored and read by the built-in OCR, so the search finds them. A vision model is not used for that, because it is an AI as well.
+  - *Scan now* on the dashboard analyses the documents that wait. Asking for a single document and the *Analyse with a prompt* action of a workflow always work.
+- **Watch folder**: one file that cannot be read no longer holds up all the others. Thanks to @sep2li for the report and @kr1shhna for the fix (#1209, #1212)
+
+### Fixed: moving from Paperless-ngx
+- **Custom fields and storage paths are no longer lost** when Paperless-ngx cannot list them, for example during a server error or without the permission. The import or sync now stops with a message, and what was imported before stays. Thanks to @sep2li for the report and @kr1shhna for the fix (#1210, #1211)
+
+### New logo
+- Paperless-AI has a new logo. It takes the accent color of your theme, and its face shows what is going on.
+
+### Upgrading
+- **Built-in archive with *Process new documents automatically* off:** new documents are no longer analysed on arrival. If you want them analysed, switch it on in *Settings → Processing & fields*, or use *Scan now*.
+- **Exclude tags and *Only process documents with specific tags*** now also apply to new documents in the built-in archive.
+- Otherwise there is nothing to do.
+
 ## 4.13.2
 
 - Update Paperless-AI to [4.13.2](https://github.com/clusterzx/paperless-ai/releases/tag/v4.13.2)
